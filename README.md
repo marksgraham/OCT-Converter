@@ -110,6 +110,7 @@ Are welcome! Here is a [development roadmap](https://github.com/marksgraham/OCT-
 - [LibE2E](https://github.com/neurodial/LibE2E) and [LibOctData](https://github.com/neurodial/LibOctData) provided some additional descriptions of the .e2e file spec
 - [eyepy](https://github.com/MedVisBonn/eyepy) for python-based import, visualisation, and analysis of OCT data
 - [eyelab](https://github.com/MedVisBonn/eyelab) is a tool for annotating this data
+- [OCToPy](https://github.com/alexgomb/octopy) is a cross-platform PySide6/PyQtGraph desktop workstation built on oct-converter for interactive Heidelberg Spectralis OCT & read-only HEYEX NAS retinal thickness analysis
 
 ## Clinical use
 We can't guarantee images extracted with OCT-Converter will match those extracted or viewed with the manufacturer's software. Any use in clinical settings is at the user's own risk.
