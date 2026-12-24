@@ -135,9 +135,8 @@ class OCTVolumeWithMetaData(object):
         extension = Path(filepath).suffix
         if extension.lower() in VIDEO_TYPES:
             video_writer = imageio.get_writer(filepath, macro_block_size=None)
-            for slice in self.volume:
-                slice = slice.astype("uint8")
-                video_writer.append_data(slice)
+            for slice in self._scale_to_8bit_range():
+                video_writer.append_data(slice.round().astype("uint8"))
             video_writer.close()
         elif extension.lower() in IMAGE_TYPES:
             base = Path(filepath).stem
@@ -147,9 +146,7 @@ class OCTVolumeWithMetaData(object):
                 )
             )
             full_base = Path(filepath).with_suffix("")
-            self.volume = np.array(self.volume).astype("float64")
-            self.volume *= 255.0 / self.volume.max()
-            for index, slice in enumerate(self.volume):
+            for index, slice in enumerate(self._scale_to_8bit_range()):
                 filename = "{}_{}{}".format(full_base, index, extension)
                 cv2.imwrite(filename, slice)
         elif extension.lower() == ".npy":
@@ -158,6 +155,14 @@ class OCTVolumeWithMetaData(object):
             raise NotImplementedError(
                 "Saving with file extension {} not supported".format(extension)
             )
+
+    def _scale_to_8bit_range(self) -> np.array:
+        """Returns a copy of the volume scaled so that its maximum value is 255."""
+        volume = np.array(self.volume).astype("float64")
+        maximum = volume.max()
+        if maximum > 0:
+            volume *= 255.0 / maximum
+        return volume
 
     def get_projection(self) -> np.array:
         """Produces a 2D projection image from the volume."""
