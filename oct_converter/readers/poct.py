@@ -108,12 +108,15 @@ class POCT(object):
                 f.read(), dtype=np.float32
             )  # np.fromstring() gives numpy depreciation warning
             all_volumes = []
+            # the volumes are stored one after another
+            offset = 0
             for volume in self.scan_info:
                 num_pixels_slice = volume["height"] * volume["length"]
                 num_slices = volume["number"]
                 all_slices = []
-                for i in range(num_slices):
-                    slice = data[i * num_pixels_slice : (i + 1) * num_pixels_slice]
+                for _ in range(num_slices):
+                    slice = data[offset : offset + num_pixels_slice]
+                    offset += num_pixels_slice
                     slice = np.rot90(slice.reshape(volume["length"], volume["height"]))
                     all_slices.append(slice)
                 all_volumes.append(
