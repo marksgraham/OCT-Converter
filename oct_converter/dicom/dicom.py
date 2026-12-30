@@ -1232,6 +1232,7 @@ def create_dicom_from_fds(
     if fundus:
         output_filename = f"{Path(input_file).stem}_fundus.dcm"
         filepath = Path(output_dir, output_filename)
+        meta.image_geometry.pixel_spacing = [1, 1]
         file = write_color_fundus_dicom(meta, fundus.image, filepath)
         files.append(file)
 
