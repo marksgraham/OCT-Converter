@@ -142,7 +142,6 @@ class FDS(object):
                 3, fundus_header.width, fundus_header.height, order="F"
             )
             image = np.transpose(image, [2, 1, 0])
-            image = image.astype(np.float32)
             # store with RGB channel order
             image = np.flip(image, 2)
         fundus_image = FundusImageWithMetaData(image)
