@@ -736,10 +736,12 @@ class E2E(object):
                     bscan_metadata = e2e_binary.bscan_metadata.parse(raw)
                     metadata["bscan_data"].append(_convert_to_dict(bscan_metadata))
 
-                elif chunk.type == 1073741824:  # fundus data
+                elif chunk.type == 1073741824:  # image data
                     raw = f.read(20)
-                    fundus_data = e2e_binary.image_structure.parse(raw)
-                    metadata["fundus_data"].append(_convert_to_dict(fundus_data))
+                    image_data = e2e_binary.image_structure.parse(raw)
+                    # ind is 1 for OCT B-scans and 0 for fundus images
+                    key = "image_data" if chunk.ind == 1 else "fundus_data"
+                    metadata[key].append(_convert_to_dict(image_data))
 
                 elif chunk.type == 11:  # laterality data
                     raw = f.read(20)
@@ -760,11 +762,6 @@ class E2E(object):
                     raw = f.read(16)
                     contour_data = e2e_binary.contour_structure.parse(raw)
                     metadata["contour_data"].append(_convert_to_dict(contour_data))
-
-                elif chunk.type == 1073741824:  # image data
-                    raw = f.read(20)
-                    image_data = e2e_binary.image_structure.parse(raw)
-                    metadata["image_data"].append(_convert_to_dict(image_data))
 
                 elif chunk.type == 9001:  # device data ("Heidelberg Retina Angiograph")
                     raw = f.read(chunk.size)
